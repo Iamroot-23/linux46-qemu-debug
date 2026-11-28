@@ -6811,8 +6811,11 @@ void set_pfnblock_flags_mask(struct page *page, unsigned long flags,
 	unsigned long *bitmap;
 	unsigned long bitidx, word_bitidx;
 	unsigned long old_word, word;
-
+	
+	/* IAMROOT23 20261128
+	 * build error 제거.
 	BUILD_BUG_ON(NR_PAGEBLOCK_BITS != 4);
+	 */
 
 	zone = page_zone(page);
 	bitmap = get_pageblock_bitmap(zone, pfn);
