@@ -353,6 +353,7 @@ static inline bool update_defer_init(pg_data_t *pgdat,
 #endif
 
 
+__attribute__((optimize("O0")))
 void set_pageblock_migratetype(struct page *page, int migratetype)
 {
 	if (unlikely(page_group_by_mobility_disabled &&
@@ -6740,6 +6741,7 @@ void *__init alloc_large_system_hash(const char *tablename,
 }
 
 /* Return a pointer to the bitmap storing bits affecting a block of pages */
+__attribute__((optimize("O0")))
 static inline unsigned long *get_pageblock_bitmap(struct zone *zone,
 							unsigned long pfn)
 {
@@ -6750,6 +6752,7 @@ static inline unsigned long *get_pageblock_bitmap(struct zone *zone,
 #endif /* CONFIG_SPARSEMEM */
 }
 
+__attribute__((optimize("O0")))
 static inline int pfn_to_bitidx(struct zone *zone, unsigned long pfn)
 {
 #ifdef CONFIG_SPARSEMEM
@@ -6798,6 +6801,7 @@ unsigned long get_pfnblock_flags_mask(struct page *page, unsigned long pfn,
  * @end_bitidx: The last bit of interest
  * @mask: mask of bits that the caller is interested in
  */
+__attribute__((optimize("O0")))
 void set_pfnblock_flags_mask(struct page *page, unsigned long flags,
 					unsigned long pfn,
 					unsigned long end_bitidx,
