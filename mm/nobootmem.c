@@ -33,6 +33,7 @@ unsigned long min_low_pfn;
 unsigned long max_pfn;
 unsigned long long max_possible_pfn;
 
+__attribute__((optimize("O0")))
 static void * __init __alloc_memory_core_early(int nid, u64 size, u64 align,
 					u64 goal, u64 limit)
 {
@@ -77,6 +78,7 @@ again:
  * down, but we are still initializing the system.  Pages are given directly
  * to the page allocator, no bootmem metadata is updated because it is gone.
  */
+__attribute__((optimize("O0")))
 void __init free_bootmem_late(unsigned long addr, unsigned long size)
 {
 	unsigned long cursor, end;
@@ -92,6 +94,7 @@ void __init free_bootmem_late(unsigned long addr, unsigned long size)
 	}
 }
 
+__attribute__((optimize("O0")))
 static void __init __free_pages_memory(unsigned long start, unsigned long end)
 {
 	int order;
@@ -119,6 +122,7 @@ static void __init __free_pages_memory(unsigned long start, unsigned long end)
 	}
 }
 
+__attribute__((optimize("O0")))
 static unsigned long __init __free_memory_core(phys_addr_t start,
 				 phys_addr_t end)
 {
@@ -134,6 +138,7 @@ static unsigned long __init __free_memory_core(phys_addr_t start,
 	return end_pfn - start_pfn;
 }
 
+__attribute__((optimize("O0")))
 static unsigned long __init free_low_memory_core_early(void)
 {
 	unsigned long count = 0;
@@ -170,6 +175,7 @@ static unsigned long __init free_low_memory_core_early(void)
 
 static int reset_managed_pages_done __initdata;
 
+__attribute__((optimize("O0")))
 void reset_node_managed_pages(pg_data_t *pgdat)
 {
 	struct zone *z;
@@ -178,6 +184,7 @@ void reset_node_managed_pages(pg_data_t *pgdat)
 		z->managed_pages = 0;
 }
 
+__attribute__((optimize("O0")))
 void __init reset_all_zones_managed_pages(void)
 {
 	struct pglist_data *pgdat;
@@ -196,6 +203,7 @@ void __init reset_all_zones_managed_pages(void)
  *
  * Returns the number of pages actually released.
  */
+__attribute__((optimize("O0")))
 unsigned long __init free_all_bootmem(void)
 {
 	unsigned long pages;
