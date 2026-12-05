@@ -319,6 +319,7 @@ static inline void free_memmap(unsigned long start_pfn, unsigned long end_pfn)
 /*
  * The mem_map array can get very big. Free the unused area of the memory map.
  */
+__attribute__((optimize("O0")))
 static void __init free_unused_memmap(void)
 {
 	unsigned long start, prev_end = 0;
@@ -362,6 +363,7 @@ static void __init free_unused_memmap(void)
  * is free.  This is done after various parts of the system have claimed their
  * memory after the kernel image.
  */
+__attribute__((optimize("O0")))
 void __init mem_init(void)
 {
 	swiotlb_init(1);

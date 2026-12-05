@@ -169,6 +169,7 @@ void __init free_bootmem_late(unsigned long physaddr, unsigned long size)
 	}
 }
 
+__attribute__((optimize("O0")))
 static unsigned long __init free_all_bootmem_core(bootmem_data_t *bdata)
 {
 	struct page *page;
@@ -245,6 +246,7 @@ static unsigned long __init free_all_bootmem_core(bootmem_data_t *bdata)
 
 static int reset_managed_pages_done __initdata;
 
+__attribute__((optimize("O0")))
 void reset_node_managed_pages(pg_data_t *pgdat)
 {
 	struct zone *z;
@@ -253,6 +255,7 @@ void reset_node_managed_pages(pg_data_t *pgdat)
 		z->managed_pages = 0;
 }
 
+__attribute__((optimize("O0")))
 void __init reset_all_zones_managed_pages(void)
 {
 	struct pglist_data *pgdat;
@@ -271,6 +274,7 @@ void __init reset_all_zones_managed_pages(void)
  *
  * Returns the number of pages actually released.
  */
+__attribute__((optimize("O0")))
 unsigned long __init free_all_bootmem(void)
 {
 	unsigned long total_pages = 0;

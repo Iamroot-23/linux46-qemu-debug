@@ -35,6 +35,7 @@ struct bdi_writeback;
 #ifndef CONFIG_NEED_MULTIPLE_NODES	/* Don't use mapnrs, do it properly */
 extern unsigned long max_mapnr;
 
+__attribute__((optimize("O0")))
 static inline void set_max_mapnr(unsigned long limit)
 {
 	max_mapnr = limit;
