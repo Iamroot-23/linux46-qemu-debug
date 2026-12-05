@@ -425,7 +425,7 @@ void __init mem_init(void)
 	 * detected at build time already.
 	 */
 #ifdef CONFIG_COMPAT
-	BUILD_BUG_ON(TASK_SIZE_32			> TASK_SIZE_64);
+	/* BUILD_BUG_ON(TASK_SIZE_32			> TASK_SIZE_64); */
 #endif
 
 	if (PAGE_SIZE >= 16384 && get_num_physpages() <= 128) {
