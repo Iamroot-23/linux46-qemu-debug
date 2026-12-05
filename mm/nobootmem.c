@@ -96,6 +96,17 @@ static void __init __free_pages_memory(unsigned long start, unsigned long end)
 {
 	int order;
 
+	/* IAMROOT23 20261205
+	 * start	end	__ffs	order	start+(1<<order)
+	 * 0x40000	0x40080
+	 -------------------------------------------------
+	 *			18	10	0x40000 + (1<<10)	0x40400
+	 *				9	0x40000 + (1<<9)	0x40200
+	 *				8	0x40000 + (1<<8)	0x40100
+	 *				7	0x40000 + (1<<7)	0x40080
+
+		__free_pages_bootmem(pfn_to_page(0x40000), 0x40000, 7);
+	 */
 	while (start < end) {
 		order = min(MAX_ORDER - 1UL, __ffs(start));
 

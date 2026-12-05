@@ -269,8 +269,35 @@ PAGEFLAG(Pinned, pinned, PF_NO_COMPOUND)
 PAGEFLAG(SavePinned, savepinned, PF_NO_COMPOUND);
 PAGEFLAG(Foreign, foreign, PF_NO_COMPOUND);
 
+/* IAMROOT23 20261205
+ * PAGEFLAG(Reserved, reserved, PF_NO_COMPOUND)
+ *	static __always_inline int PageReserved(struct page *page)
+ *		{ return test_bit(PG_reserved, &page->flags); }
+ *
+ *	static __always_inline void SetPageReserved(struct page *page)
+ *		{ set_bit(PG_reserved, &page->flags); }
+ *
+ *	static __always_inline void ClearPageReserved(struct page *page)
+ *		{ clear_bit(PG_reserved, &page->flags); }
+ *
+ * __CLEARPAGEFLAG(Reserved, reserved, PF_NO_COMPOUND)
+ *	static __always_inline void __ClearPageReserved(struct page *page)
+ *		{ __clear_bit(PG_reserved, &page->flags); }
+ */
 PAGEFLAG(Reserved, reserved, PF_NO_COMPOUND)
 	__CLEARPAGEFLAG(Reserved, reserved, PF_NO_COMPOUND)
+
+/* IAMROOT23 20261205
+ * PAGEFLAG(SwapBacked, swapbacked, PF_NO_COMPOUND)
+ *	static __always_inline int PageSwapBacked(struct page *page)
+ *		{ return test_bit(PG_swapbacked, &page->flags); }
+ *
+ *	static __always_inline void SetPageSwapBacked(struct page *page)
+ *		{ set_bit(PG_swapbacked, &page->flags); }
+ *
+ *	static __always_inline void ClearPageSwapBacked(struct page *page)
+ *		{ clear_bit(PG_swapbacked, &page->flags); }
+ */
 PAGEFLAG(SwapBacked, swapbacked, PF_NO_TAIL)
 	__CLEARPAGEFLAG(SwapBacked, swapbacked, PF_NO_TAIL)
 	__SETPAGEFLAG(SwapBacked, swapbacked, PF_NO_TAIL)
