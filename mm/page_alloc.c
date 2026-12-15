@@ -683,7 +683,7 @@ static inline int page_is_buddy(struct page *page, struct page *buddy,
  *
  * -- nyc
  */
-
+__attribute__((optimize("O0")))
 static inline void __free_one_page(struct page *page,
 		unsigned long pfn,
 		struct zone *zone, unsigned int order,
@@ -881,6 +881,7 @@ static void free_pcppages_bulk(struct zone *zone, int count,
 	spin_unlock(&zone->lock);
 }
 
+__attribute__((optimize("O0")))
 static void free_one_page(struct zone *zone,
 				struct page *page, unsigned long pfn,
 				unsigned int order,
@@ -1025,6 +1026,7 @@ void __meminit reserve_bootmem_region(unsigned long start, unsigned long end)
 	}
 }
 
+__attribute__((optimize("O0")))
 static bool free_pages_prepare(struct page *page, unsigned int order)
 {
 	bool compound = PageCompound(page);
@@ -1063,6 +1065,7 @@ static bool free_pages_prepare(struct page *page, unsigned int order)
 	return true;
 }
 
+__attribute__((optimize("O0")))
 static void __free_pages_ok(struct page *page, unsigned int order)
 {
 	unsigned long flags;
@@ -1079,6 +1082,7 @@ static void __free_pages_ok(struct page *page, unsigned int order)
 	local_irq_restore(flags);
 }
 
+__attribute__((optimize("O0")))
 static void __init __free_pages_boot_core(struct page *page,
 					unsigned long pfn, unsigned int order)
 {
@@ -3428,6 +3432,7 @@ unsigned long get_zeroed_page(gfp_t gfp_mask)
 }
 EXPORT_SYMBOL(get_zeroed_page);
 
+__attribute__((optimize("O0")))
 void __free_pages(struct page *page, unsigned int order)
 {
 	if (put_page_testzero(page)) {
